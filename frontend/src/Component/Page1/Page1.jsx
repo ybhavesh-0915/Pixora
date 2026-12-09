@@ -27,7 +27,7 @@ const Page1 = () => {
 
     const safeSearchquery = safeSearch === "" ? true : safeSearch;
 
-    setUrl(cat ? cat === "videos" ? `https://pixabay.com/api/videos/?key=${import.meta.env.VITE_API_KEY}&per_page=200&${order}&safesearch=${safeSearchquery}` : `https://pixabay.com/api/?key=${import.meta.env.VITE_API_KEY}&image_type=${cat.slice(0,-1)}&per_page=200&${order}&safesearch=${safeSearchquery}` : `https://pixabay.com/api/?key=${import.meta.env.VITE_API_KEY}&image_type=all&per_page=200&${order}&safesearch=${safeSearchquery}`)
+    setUrl(cat ? cat === "videos" ? `https://pixabay.com/api/videos/?key=${(import.meta.env.VITE_PIXABAY_API_KEY || import.meta.env.VITE_API_KEY)}&per_page=200&${order}&safesearch=${safeSearchquery}` : `https://pixabay.com/api/?key=${(import.meta.env.VITE_PIXABAY_API_KEY || import.meta.env.VITE_API_KEY)}&image_type=${cat.slice(0,-1)}&per_page=200&${order}&safesearch=${safeSearchquery}` : `https://pixabay.com/api/?key=${(import.meta.env.VITE_PIXABAY_API_KEY || import.meta.env.VITE_API_KEY)}&image_type=all&per_page=200&${order}&safesearch=${safeSearchquery}`)
 
   }, [loc.pathname, searchParam, safeSearch])
 

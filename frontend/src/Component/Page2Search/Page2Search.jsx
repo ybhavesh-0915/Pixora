@@ -67,7 +67,7 @@ const Page2Search = () => {
 
         query += safeSearch === "" ? "&safesearch=true" : `&safesearch=${safeSearch}`;
 
-        setUrl(cat === "videos" ? `https://pixabay.com/api/videos/?key=${import.meta.env.VITE_API_KEY}&per_page=100${query}` : cat === "images" ? `https://pixabay.com/api/?key=${import.meta.env.VITE_API_KEY}&image_type=all&per_page=100${query}` : `https://pixabay.com/api/?key=${import.meta.env.VITE_API_KEY}&image_type=${cat.slice(0, -1)}&per_page=100${query}`);
+        setUrl(cat === "videos" ? `https://pixabay.com/api/videos/?key=${(import.meta.env.VITE_PIXABAY_API_KEY || import.meta.env.VITE_API_KEY)}&per_page=100${query}` : cat === "images" ? `https://pixabay.com/api/?key=${(import.meta.env.VITE_PIXABAY_API_KEY || import.meta.env.VITE_API_KEY)}&image_type=all&per_page=100${query}` : `https://pixabay.com/api/?key=${(import.meta.env.VITE_PIXABAY_API_KEY || import.meta.env.VITE_API_KEY)}&image_type=${cat.slice(0, -1)}&per_page=100${query}`);
 
     }, [searchParam, loc.pathname, safeSearch, text])
 

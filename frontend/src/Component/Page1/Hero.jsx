@@ -54,7 +54,7 @@ const Hero = ({ setSafeSearch, safeSearch }) => {
     }, []);
 
     const url = useMemo(() => {
-        return `${loc.pathname === '/videos/' || loc.pathname === '/videos' ? `https://pixabay.com/api/videos/?key=${import.meta.env.VITE_API_KEY}&per_page=100&editors_choice=true&safesearch=true` : loc.pathname === '/' ? `https://pixabay.com/api/?key=${import.meta.env.VITE_API_KEY}&image_type=all&per_page=100&editors_choice=true&safesearch=true` : `https://pixabay.com/api/?key=${import.meta.env.VITE_API_KEY}&image_type=${loc.pathname.split("/")[1].substring(0, loc.pathname.split("/")[1].length - 1)}&per_page=100&editors_choice=true&safesearch=true`}`
+        return `${loc.pathname === '/videos/' || loc.pathname === '/videos' ? `https://pixabay.com/api/videos/?key=${(import.meta.env.VITE_PIXABAY_API_KEY || import.meta.env.VITE_API_KEY)}&per_page=100&editors_choice=true&safesearch=true` : loc.pathname === '/' ? `https://pixabay.com/api/?key=${(import.meta.env.VITE_PIXABAY_API_KEY || import.meta.env.VITE_API_KEY)}&image_type=all&per_page=100&editors_choice=true&safesearch=true` : `https://pixabay.com/api/?key=${(import.meta.env.VITE_PIXABAY_API_KEY || import.meta.env.VITE_API_KEY)}&image_type=${loc.pathname.split("/")[1].substring(0, loc.pathname.split("/")[1].length - 1)}&per_page=100&editors_choice=true&safesearch=true`}`
     }, [loc.pathname])
 
     const fetchBG = async ({ queryKey }) => {

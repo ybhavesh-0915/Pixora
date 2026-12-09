@@ -26,7 +26,7 @@ const Page3 = () => {
   useEffect(() => {
     let queryId = parseInt(id.split('-').pop());
 
-    setUrl(cat === 'videos' ? `https://pixabay.com/api/videos/?key=${import.meta.env.VITE_API_KEY}&id=${queryId}` : `https://pixabay.com/api/?key=${import.meta.env.VITE_API_KEY}&id=${queryId}`)
+    setUrl(cat === 'videos' ? `https://pixabay.com/api/videos/?key=${(import.meta.env.VITE_PIXABAY_API_KEY || import.meta.env.VITE_API_KEY)}&id=${queryId}` : `https://pixabay.com/api/?key=${(import.meta.env.VITE_PIXABAY_API_KEY || import.meta.env.VITE_API_KEY)}&id=${queryId}`)
 
   }, [loc.pathname])
 

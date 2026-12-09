@@ -17,7 +17,7 @@ import Collection from './Component/AI/Collections'
 const GlobalContext = createContext();
 const App = () => {
 
-  const backendURL = 'https://pixora-cac8.onrender.com'
+  const backendURL = import.meta.env.VITE_BACKEND_URL || 'https://pixora-cac8.onrender.com'
 
   //notification
   const notify = (message, method) => {

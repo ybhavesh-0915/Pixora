@@ -23,14 +23,14 @@ const upload = multer({ dest: "uploads" });
 
 //cloudinary setup
 cloudinary.config({
-    cloud_name: process.env.CLOUD_NAME,
-    api_secret: process.env.API_SECRET,
-    api_key: process.env.API_KEY,
+    cloud_name: process.env.CLOUDINARY_CLOUD_NAME || process.env.CLOUD_NAME,
+    api_secret: process.env.CLOUDINARY_API_SECRET || process.env.API_SECRET,
+    api_key: process.env.CLOUDINARY_API_KEY || process.env.API_KEY,
 })
 
 const connectDB = async () => {
     try {
-        await mongoose.connect(process.env.MONGO_URI);
+        await mongoose.connect(process.env.MONGODB_URI || process.env.MONGO_URI);
         console.log("MongoDB connected successfully!!!");
     } catch (err) {
         console.error("MongoDB Error:", err.message);
@@ -91,7 +91,7 @@ app.post('/text-to-image', async (req, res) => {
 
         const { data } = await axios.post("https://clipdrop-api.co/text-to-image/v1", formData, {
             headers: {
-                'x-api-key': process.env.CLIPDROP_API_KEY,
+                'x-api-key': process.env.AI_API_KEY || process.env.CLIPDROP_API_KEY,
             },
             responseType: "arraybuffer"
         })
@@ -117,7 +117,7 @@ app.post('/creativeimage', async (req, res) => {
 
         const { data } = await axios.post("https://clipdrop-api.co/reimagine/v1/reimagine", formData, {
             headers: {
-                'x-api-key': process.env.CLIPDROP_API_KEY,
+                'x-api-key': process.env.AI_API_KEY || process.env.CLIPDROP_API_KEY,
             },
             responseType: "arraybuffer"
         })
@@ -145,7 +145,7 @@ app.post("/changebackground", async (req, res) => {
 
         const { data } = await axios.post("https://clipdrop-api.co/replace-background/v1", formData, {
             headers: {
-                'x-api-key': process.env.CLIPDROP_API_KEY,
+                'x-api-key': process.env.AI_API_KEY || process.env.CLIPDROP_API_KEY,
             },
             responseType: "arraybuffer"
         })

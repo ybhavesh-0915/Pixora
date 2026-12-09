@@ -6,12 +6,12 @@ import { getAuth } from "firebase/auth";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: import.meta.env.VITE_API_KEY_FIRE,
-  authDomain: "pixaclone-a9042.firebaseapp.com",
-  projectId: "pixaclone-a9042",
-  storageBucket: "pixaclone-a9042.firebasestorage.app",
-  messagingSenderId: "367957787836",
-  appId: "1:367957787836:web:2cca1aced6fdd4255b3cb9"
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || import.meta.env.VITE_API_KEY_FIRE,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || "pixaclone-a9042.firebaseapp.com",
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || "pixaclone-a9042",
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || "pixaclone-a9042.firebasestorage.app",
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || "367957787836",
+  appId: import.meta.env.VITE_FIREBASE_APP_ID || "1:367957787836:web:2cca1aced6fdd4255b3cb9"
 };
 
 // Initialize Firebase

@@ -111,7 +111,7 @@ const Main = ({ singleData, safeSearch, setSafeSearch, authTrace, setAuthTrace, 
 
       let safeSearchQuery = safeSearch === "" ? true : safeSearch;
 
-      setUrl(["film", "animation"].includes(singleData?.hits[0]?.type) ? `https://pixabay.com/api/videos/?key=${import.meta.env.VITE_API_KEY}${query ? `&q=${encodeURIComponent(query.trim().replace(/\s+/g, ' '))}` : ""}&safesearch=${safeSearchQuery}&per_page=30` : `https://pixabay.com/api/?key=${import.meta.env.VITE_API_KEY}&image_type=all${query ? `&q=${encodeURIComponent(query.trim().replace(/\s+/g, ' '))}` : ""}&safesearch=${safeSearchQuery}&per_page=30`)
+      setUrl(["film", "animation"].includes(singleData?.hits[0]?.type) ? `https://pixabay.com/api/videos/?key=${(import.meta.env.VITE_PIXABAY_API_KEY || import.meta.env.VITE_API_KEY)}${query ? `&q=${encodeURIComponent(query.trim().replace(/\s+/g, ' '))}` : ""}&safesearch=${safeSearchQuery}&per_page=30` : `https://pixabay.com/api/?key=${(import.meta.env.VITE_PIXABAY_API_KEY || import.meta.env.VITE_API_KEY)}&image_type=all${query ? `&q=${encodeURIComponent(query.trim().replace(/\s+/g, ' '))}` : ""}&safesearch=${safeSearchQuery}&per_page=30`)
     }
   }, [singleData, safeSearch])
 
